@@ -8,7 +8,7 @@
 
 <p align="center">
   <strong>
-    Ridoy | Full Stack Web Developer | React.js & Next.js | PHP & Laravel Developer | Modern, Scalable & User-Friendly Web Applications
+    Ridoy | Full Stack Web Developer | React.js & Next.js | PHP, Laravel, Node.js & NestJS Developer
   </strong>
 </p>
 
@@ -17,9 +17,12 @@
 <p align="center">
   <img src="https://img.shields.io/badge/REACT-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
   <img src="https://img.shields.io/badge/NEXT.JS-000000?style=for-the-badge&logo=next.js&logoColor=white" />
+  <img src="https://img.shields.io/badge/NODE.JS-339933?style=for-the-badge&logo=node.js&logoColor=white" />
+  <img src="https://img.shields.io/badge/NESTJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white" />
   <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" />
   <img src="https://img.shields.io/badge/LARAVEL-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" />
   <img src="https://img.shields.io/badge/MYSQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
+  <img src="https://img.shields.io/badge/MONGODB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" />
   <img src="https://img.shields.io/badge/TAILWIND_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" />
 </p>
 
@@ -57,6 +60,7 @@ I'm a passionate **Full-Stack Web Developer** focused on building modern, respon
 
 - 💻 Full-Stack Web Development
 - ⚛️ React.js & Next.js
+- 🟢 Node.js & NestJS
 - 🐘 PHP & Laravel
 - 🗄️ MySQL & MongoDB
 - 🎨 Modern UI/UX Development
