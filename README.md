@@ -8,7 +8,7 @@
 
 <p align="center">
   <strong>
-    Ridoy | Full Stack Web Developer | React.js & Next.js | PHP, Laravel, Node.js & NestJS Developer
+    Irfan Hasan Hridoy | Full Stack Web Developer (Laravel & Next.js) |  16+ UK Projects Delivered |  TypeScript, Laravel & NextJS Expert
   </strong>
 </p>
 
