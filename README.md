@@ -26,6 +26,12 @@
   <img src="https://img.shields.io/badge/TAILWIND_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" />
 </p>
 
+ <!-- ===================== PROFILE VIEWS ===================== -->
+
+<p align="center">
+  <img src="https://komarev.com/ghpvc/?username=ridoytech&label=PROFILE+VIEWS&style=for-the-badge&color=blue" alt="Profile Views" />
+</p>
+ 
 ---
 
 ## 💻 Featured Projects
