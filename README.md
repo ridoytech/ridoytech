@@ -4,42 +4,69 @@
   <img src="https://media.licdn.com/dms/image/v2/D4E16AQFb4Z2tcim0aw/profile-displaybackgroundimage-shrink_350_1400/profile-displaybackgroundimage-shrink_350_1400/0/1738876740689?e=1787788800&v=beta&t=HPoKkTGsZzEvr-URHqc2AbDm-Xssb5G39YuUYZYpd74" alt="Ridoy Tech Banner" width="100%" />
 </p>
 
-<!-- ===================== INTRO ===================== -->
-
 <h1 align="center">👋 Hello, I'm Ridoy!</h1>
 
-<h3 align="center">
-  Full-Stack Web Developer | React.js | Next.js | PHP | Laravel
-</h3>
-
 <p align="center">
-  I build modern, scalable and user-friendly web applications.
+  <strong>
+    Ridoy | Full-Stack Web Developer | React.js, Next.js, PHP & Laravel
+  </strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ridoytech">
-    <img src="https://img.shields.io/github/followers/ridoytech?label=Followers&style=for-the-badge" />
-  </a>
-  <a href="https://github.com/ridoytech?tab=repositories">
-    <img src="https://img.shields.io/badge/Repositories-View%20Projects-blue?style=for-the-badge" />
-  </a>
+  <img src="https://img.shields.io/badge/React.js-Developer-61DAFB?style=flat-square&logo=react&logoColor=white" />
+  <img src="https://img.shields.io/badge/Next.js-Developer-black?style=flat-square&logo=next.js&logoColor=white" />
+  <img src="https://img.shields.io/badge/PHP-Developer-777BB4?style=flat-square&logo=php&logoColor=white" />
+  <img src="https://img.shields.io/badge/Laravel-Developer-FF2D20?style=flat-square&logo=laravel&logoColor=white" />
 </p>
+
+---
+
+## 💻 Featured Projects
+
+### 🎓 [Mountenna Education](https://www.mountennaedu.co.uk/)
+
+> **PHP-based Student Consultancy Portal**
+
+Developed a PHP-based student consultancy portal for Mountenna Education to streamline the UK university admission process. The system included multi-step application forms, document upload with auto-ZIP generation, email notifications, dynamic university listings, and testimonial/blog management via an admin panel. Improved admin workflow, reduced onboarding time, and enhanced lead collection via integrated SEO strategies.
+
+**Tech Stack:** PHP, MySQL, JavaScript, HTML, CSS
+
+---
+
+### 🏢 [Mountenna Group](https://mountennagroup.co.uk/)
+
+> **Business Agency Website**
+
+Built a business agency website for Mountenna Group — an organization offering services in education, tech consulting, and staffing. The site was designed for credibility and clarity, with a modern layout, team showcase, service breakdown, blog CMS, and contact integrations. This project marked the beginning of my agency portfolio under Team Cipher.
+
+**Tech Stack:** PHP, JavaScript, HTML, CSS, MySQL
+
+---
+
+### ⚖️ [Stonebridge Legal](https://stonebridgelegal.co.uk/)
+
+> **Immigration Law Firm Website**
+
+Developed a responsive, SEO-optimized website for Stonebridge Legal Solution, a UK-based immigration law firm located in Stratford, London. This project was delivered in February 2024 under Setstech, an IT company focused on Laravel, PHP, and AI-powered solutions. Built entirely in PHP, the site includes service-specific landing pages, a legal blog section, and dynamic content blocks. Designed to reflect the firm’s professionalism and fixed-fee legal service model, the platform aims to increase online credibility and client trust.
+
+**Tech Stack:** PHP, Laravel, MySQL, JavaScript, HTML, CSS
 
 ---
 
 ## 👨‍💻 About Me
 
-I'm a passionate **Full-Stack Web Developer** focused on creating modern, responsive and high-performance web applications.
+I'm a passionate **Full-Stack Web Developer** focused on building modern, responsive, scalable, and user-friendly web applications.
 
-I work across both **frontend and backend development**, with a strong focus on building clean user interfaces, scalable backend systems and practical solutions for real-world problems.
+I work with both frontend and backend technologies and enjoy turning ideas into practical digital solutions.
 
 - 💻 Full-Stack Web Developer
-- ⚛️ React.js & Next.js Developer
-- 🐘 PHP & Laravel Developer
-- 🎨 Passionate about modern UI/UX
-- 🚀 Building scalable web applications
-- 📚 Always learning and improving my skills
-- 🤝 Open to collaboration and exciting projects
+- ⚛️ React.js & Next.js
+- 🐘 PHP & Laravel
+- 🗄️ MySQL & MongoDB
+- 🎨 Modern UI/UX Development
+- 🚀 Scalable Web Applications
+- 📚 Always learning and improving
+- 🤝 Open to collaboration and new projects
 
 ---
 
@@ -63,53 +90,11 @@ I work across both **frontend and backend development**, with a strong focus on 
   <img src="https://skillicons.dev/icons?i=mysql,mongodb" />
 </p>
 
-### Tools & Technologies
+### Tools
 
 <p>
   <img src="https://skillicons.dev/icons?i=git,github,vscode,figma,postman" />
 </p>
-
----
-
-## 🚀 Featured Projects
-
-### 💼 Team Cipher
-
-**Digital Services & Web Development Agency**
-
-A digital services platform focused on web development, UI/UX design, marketing and custom software solutions.
-
-**Technologies:** React.js, Next.js, PHP, Laravel, MySQL
-
----
-
-### 📚 AssignHub
-
-**Assignment Management & File Sharing Platform**
-
-A web-based platform designed for students to upload, search and download academic assignments and resources.
-
-**Technologies:** PHP, MySQL, HTML, CSS, JavaScript
-
----
-
-### 🛒 PX Mart
-
-**E-Commerce Platform**
-
-A modern e-commerce website designed for browsing products, managing products and providing a smooth online shopping experience.
-
-**Technologies:** React.js, Tailwind CSS, PHP, Laravel, MySQL
-
----
-
-### 🏨 Hotel Booking Website
-
-**Hotel Management & Booking Platform**
-
-A modern hotel website with booking functionality, room information and an easy-to-use interface.
-
-**Technologies:** React.js, Next.js, PHP, Laravel
 
 ---
 
@@ -130,24 +115,6 @@ A modern hotel website with booking functionality, room information and an easy-
 
 ---
 
-## 📈 Contribution Graph
-
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=ridoytech&theme=tokyo-night&hide_border=true" width="100%" />
-</p>
-
----
-
-## 🎯 What I'm Currently Working On
-
-- 🚀 Building modern full-stack web applications
-- ⚛️ Improving my React.js & Next.js skills
-- 🐘 Developing scalable applications with PHP & Laravel
-- 🎨 Exploring modern UI/UX design
-- 📚 Learning new technologies and best development practices
-
----
-
 ## 🤝 Let's Connect
 
 <p align="center">
@@ -159,8 +126,6 @@ A modern hotel website with booking functionality, room information and an easy-
 <p align="center">
   <strong>💻 Code. 🚀 Build. 📚 Learn. 🔥 Repeat.</strong>
 </p>
-
----
 
 <p align="center">
   ⭐ Thanks for visiting my profile!
