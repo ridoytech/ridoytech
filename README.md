@@ -29,7 +29,7 @@
  <!-- ===================== PROFILE VIEWS ===================== -->
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=ridoytech&label=PROFILE+VIEWS&style=for-the-badge&color=blue" alt="Profile Views" />
+  <img src="https://komarev.com/ghpvc/?username=ridoytech&label=PROFILE%20VIEWS&color=0e75b6&style=flat" alt="Profile Views" />
 </p>
  
 ---
