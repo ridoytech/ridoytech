@@ -8,11 +8,11 @@
   "highlight": "16+ UK projects delivered",
   "avatar": "profile/avatar.jpg",
   "avatarMosaic": {
-    "gridSize": 40,
-    "bgThreshold": 0.44,
-    "zoom": 1.0,
-    "offsetX": 0.0,
-    "offsetY": -0.02
+    "gridSize": 52,
+    "style": "mosaic",
+    "cropX": 0.09,
+    "cropY": 0.07,
+    "cropSize": 0.80
   },
   "commits": [
     {

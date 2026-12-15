@@ -361,205 +361,65 @@ function buildTextBitmap(text) {
 }
 
 // ---------------------------------------------------------------------------
-// Avatar -> 40x40 Mosaic (7 shades with background isolation)
+// Avatar -> Rounded-Square Mosaic (sharp, feature-preserving)
 // ---------------------------------------------------------------------------
+
+function clampNum(v, lo = 0, hi = 1) {
+  return Math.max(lo, Math.min(hi, v));
+}
+
+function rgbToHex(r, g, b) {
+  return `#${[r, g, b]
+    .map((v) => Math.round(clampNum(v, 0, 255)).toString(16).padStart(2, "0"))
+    .join("")}`;
+}
 
 async function loadAvatarGrid() {
   const opts = config.avatarMosaic || {};
-  const size = opts.gridSize || 40;
+  const size = opts.gridSize || 52;
   const avatarPath = path.join(rootDir, config.avatar || "profile/avatar.jpg");
   const meta = await sharp(avatarPath).metadata();
-  const side = Math.round(Math.min(meta.width, meta.height) / (opts.zoom || 1));
-  const cx = meta.width / 2 + (opts.offsetX || 0) * meta.width;
-  const cy = meta.height / 2 + (opts.offsetY || 0) * meta.height;
-  const left = Math.max(0, Math.min(meta.width - side, Math.round(cx - side / 2)));
-  const top = Math.max(0, Math.min(meta.height - side, Math.round(cy - side / 2)));
+  const cropFrac = opts.cropSize || 0.8;
+  const side = Math.round(Math.min(meta.width, meta.height) * cropFrac);
+  const left = Math.max(
+    0,
+    Math.min(meta.width - side, Math.round((opts.cropX ?? (1 - cropFrac) / 2) * meta.width))
+  );
+  const top = Math.max(
+    0,
+    Math.min(meta.height - side, Math.round((opts.cropY ?? (1 - cropFrac) / 2) * meta.height))
+  );
 
   const { data } = await sharp(avatarPath)
     .extract({ left, top, width: side, height: side })
-    .resize(size, size, { fit: "cover" })
+    .sharpen({ sigma: 1.35, m1: 1.1, m2: 1.8 })
+    .resize(size, size, { fit: "cover", kernel: "lanczos3" })
     .removeAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
 
-  const rgb = (r, c) => {
-    const i = (r * size + c) * 3;
-    return [data[i], data[i + 1], data[i + 2]];
-  };
-
-  // Detect whether corners are uniform plain light bg OR colorful gradient bg.
-  const topRow = Array.from({ length: size }, (_, c) => rgb(0, c));
-  const leftCol = Array.from({ length: size }, (_, r) => rgb(r, 0));
-  const rightCol = Array.from({ length: size }, (_, r) => rgb(r, size - 1));
-
-  // Estimate smooth background color for each pixel using edge interpolation
-  // (skip lower-right shoulder region when estimating right background).
-  const isBg = Array.from({ length: size }, () => Array(size).fill(false));
-  const lum = Array.from({ length: size }, () => Array(size).fill(0));
-  const sat = Array.from({ length: size }, () => Array(size).fill(0));
-  const distGrid = Array.from({ length: size }, () => Array(size).fill(0));
-
-  // Color distance to closest pixel in a background-edge sample bank (top row + left col + top 45% right col)
-  const bgSeeds = [];
-  for (let c = 0; c < size; c++) {
-    bgSeeds.push(topRow[c]);
-    bgSeeds.push(rgb(1, c));
-  }
-  for (let r = 0; r < size; r++) {
-    bgSeeds.push(leftCol[r]);
-    bgSeeds.push(rgb(r, 1));
-    if (r < Math.round(size * 0.48)) {
-      bgSeeds.push(rightCol[r]);
-      bgSeeds.push(rgb(r, size - 2));
-    }
-  }
-  // Check bottom-left corner too (often pure bg under profile chin)
-  for (let r = Math.round(size * 0.65); r < size; r++) {
-    for (let c = 0; c < 5; c++) bgSeeds.push(rgb(r, c));
-  }
-
-  // Average top row brightness to distinguish plain light bg vs moody gradient portrait
-  const avgSeedLum =
-    bgSeeds.reduce((s, p) => s + (0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2]) / 255, 0) /
-    bgSeeds.length;
-  const seedSpread = (() => {
-    const mr = bgSeeds.reduce((s, p) => s + p[0], 0) / bgSeeds.length;
-    const mg = bgSeeds.reduce((s, p) => s + p[1], 0) / bgSeeds.length;
-    const mb = bgSeeds.reduce((s, p) => s + p[2], 0) / bgSeeds.length;
-    return Math.sqrt(
-      bgSeeds.reduce(
-        (s, p) => s + (p[0] - mr) ** 2 + (p[1] - mg) ** 2 + (p[2] - mb) ** 2,
-        0
-      ) / bgSeeds.length
-    );
-  })();
-
-  const isPlainBg = seedSpread < 28 && avgSeedLum > 0.65;
+  const gridLight = Array.from({ length: size }, () => Array(size).fill("#F1E2DD"));
+  const gridDark = Array.from({ length: size }, () => Array(size).fill("#24100F"));
 
   for (let r = 0; r < size; r++) {
     for (let c = 0; c < size; c++) {
-      const [R, G, B] = rgb(r, c);
-      const l = (0.299 * R + 0.587 * G + 0.114 * B) / 255;
-      const mx = Math.max(R, G, B);
-      const mn = Math.min(R, G, B);
-      const s = mx === 0 ? 0 : (mx - mn) / mx;
-      lum[r][c] = l;
-      sat[r][c] = s;
+      const i = (r * size + c) * 3;
+      const R = data[i];
+      const G = data[i + 1];
+      const B = data[i + 2];
 
-      // Nearest distance in RGB space to edge background seeds
-      let minD = Infinity;
-      for (const [sr, sg, sb] of bgSeeds) {
-        const d = Math.hypot(R - sr, G - sg, B - sb);
-        if (d < minD) minD = d;
-      }
-      distGrid[r][c] = minD;
-    }
-  }
-
-  // Flood-fill background starting from border edges where color stays smooth/close to background
-  const queue = [];
-  const markSeed = (r, c) => {
-    if (isBg[r][c]) return;
-    if (isPlainBg) {
-      if (lum[r][c] > 0.72 && distGrid[r][c] < 38) {
-        isBg[r][c] = true;
-        queue.push([r, c]);
-      }
-    } else {
-      // Moody gradient bg: border pixels that aren't very dark silhouette
-      if (lum[r][c] > 0.24) {
-        isBg[r][c] = true;
-        queue.push([r, c]);
-      }
-    }
-  };
-
-  for (let c = 0; c < size; c++) {
-    markSeed(0, c);
-    if (c < size * 0.25) markSeed(size - 1, c);
-  }
-  for (let r = 0; r < size; r++) {
-    markSeed(r, 0);
-    if (r < size * 0.5) markSeed(r, size - 1);
-  }
-
-  const dirs = [
-    [1, 0],
-    [-1, 0],
-    [0, 1],
-    [0, -1],
-  ];
-
-  // Flood-fill through smooth background gradient (stops cleanly at silhouette & glasses/face edges)
-  while (queue.length) {
-    const [r, c] = queue.shift();
-    const [pr, pg, pb] = rgb(r, c);
-    for (const [dr, dc] of dirs) {
-      const nr = r + dr;
-      const nc = c + dc;
-      if (nr < 0 || nr >= size || nc < 0 || nc >= size || isBg[nr][nc]) continue;
-      const [nrR, nrG, nrB] = rgb(nr, nc);
-      const stepDist = Math.hypot(nrR - pr, nrG - pg, nrB - pb);
-      const nl = lum[nr][nc];
-      if (isPlainBg) {
-        if (nl > 0.68 && stepDist < 24 && distGrid[nr][nc] < 48) {
-          isBg[nr][nc] = true;
-          queue.push([nr, nc]);
-        }
+      if (opts.style === "monochrome") {
+        const l = (0.299 * R + 0.587 * G + 0.114 * B) / 255;
+        const lvL = Math.max(0, Math.min(6, Math.round((1 - l) * 6)));
+        const lvD = Math.max(0, Math.min(6, Math.round(l * 6)));
+        gridLight[r][c] = config.theme.light.avatarShades[lvL];
+        gridDark[r][c] = config.theme.dark.avatarShades[lvD];
       } else {
-        // Gradient bg: stay smooth AND avoid eating into bright warm skin/nose or dark hair
-        // Bright face/nose sits right near center with warm lower-red-green gap? No — protect inner core by tighter stepDist!
-        const inSubjectZone = nc > size * 0.25 && nr > size * 0.22 && nl < 0.72 && nrG < nrR - 10;
-        const maxStep = stepDist < 28;
-        const notHair = nl > 0.22;
-        const closeToBgPalette = distGrid[nr][nc] < 54;
-        if (maxStep && notHair && closeToBgPalette && !(inSubjectZone && nl < 0.52 && stepDist > 13)) {
-          // Extra guard: don't cross bright rim light into inner face/neck
-          const rimGuard = nrR > 215 && nrG > 140 && nc > size * 0.24 && nc < size * 0.58 && nr > size * 0.3;
-          if (!rimGuard) {
-            isBg[nr][nc] = true;
-            queue.push([nr, nc]);
-          }
-        }
+        // Warm crimson-graded square mosaic — preserves exact facial features, glasses & rim light
+        // while harmonizing seamlessly with the card's dark/light palette.
+        gridDark[r][c] = rgbToHex(12 + R * 1.03, 6.6 + G * 0.82, 6 + B * 0.78);
+        gridLight[r][c] = rgbToHex(4 + R * 1.03, 2.2 + G * 0.82, 2 + B * 0.78);
       }
-    }
-  }
-
-  // Compute percentile stretch on foreground luminance for maximum contrast & facial detail
-  const fgLums = [];
-  for (let r = 0; r < size; r++) {
-    for (let c = 0; c < size; c++) {
-      if (!isBg[r][c]) fgLums.push(lum[r][c]);
-    }
-  }
-  fgLums.sort((a, b) => a - b);
-  const pLow = fgLums.length ? fgLums[Math.floor(fgLums.length * 0.05)] : 0;
-  const pHigh = fgLums.length ? fgLums[Math.floor(fgLums.length * 0.96)] : 1;
-  const span = Math.max(0.18, pHigh - pLow);
-
-  const gridLight = Array.from({ length: size }, () => Array(size).fill(0));
-  const gridDark = Array.from({ length: size }, () => Array(size).fill(0));
-
-  for (let r = 0; r < size; r++) {
-    for (let c = 0; c < size; c++) {
-      if (isBg[r][c]) {
-        gridLight[r][c] = 0;
-        gridDark[r][c] = 0;
-        continue;
-      }
-      // norm = 0 (darkest: hair, glasses, beard, sweater) .. 1 (brightest: rim light, nose, cheek)
-      const rawNorm = Math.max(0, Math.min(1, (lum[r][c] - pLow) / span));
-      const norm = Math.pow(rawNorm, 0.72); // lift facial midtones slightly
-
-      // Light mode: dark hair/beard/features = darkest ink (6), bright face = lighter red (1..3)
-      const lightLevel = Math.max(1, Math.min(6, Math.round(6 - norm * 5)));
-
-      // Dark mode: flip shades so bright skin/rim/glasses pop brightest coral (6),
-      // while hair/beard/sweater stay rich crimson (1..3) against empty #24100F.
-      const darkLevel = Math.max(1, Math.min(6, Math.round(1 + Math.pow(norm, 0.85) * 5)));
-
-      gridLight[r][c] = lightLevel;
-      gridDark[r][c] = darkLevel;
     }
   }
 
@@ -642,28 +502,32 @@ async function renderHeader(mode, avatar) {
   const W = 1280;
   const H = 420;
   const grid = mode === "dark" ? avatar.gridDark : avatar.gridLight;
-  const shades = theme.avatarShades;
 
   // Avatar frame on the left
   const boxX = 32;
   const boxY = 30;
   const boxS = 360;
   const n = avatar.size;
-  const pitch = 8.6;
-  const sq = 7.0;
+  const pitch = 344 / n;
+  const sq = pitch * 0.83;
+  const gap = pitch - sq;
+  const sqRx = Math.max(0.9, sq * 0.2).toFixed(1);
+  const sqStr = sq.toFixed(1).replace(/\.0$/, "");
   const gridSpan = (n - 1) * pitch + sq;
   const ax0 = boxX + (boxS - gridSpan) / 2;
   const ay0 = boxY + (boxS - gridSpan) / 2;
 
   const avRects = [];
+  const maxDiag = (n - 1) * 2;
+  const maxBand = 26;
   for (let r = 0; r < n; r++) {
     for (let c = 0; c < n; c++) {
-      const lvl = grid[r][c];
-      const band = Math.floor((r + c) / 3); // 0..26
+      const col = grid[r][c];
+      const band = Math.min(maxBand, Math.floor(((r + c) / maxDiag) * (maxBand + 0.99)));
       const x = (ax0 + c * pitch).toFixed(1).replace(/\.0$/, "");
       const y = (ay0 + r * pitch).toFixed(1).replace(/\.0$/, "");
       avRects.push(
-        `<rect class="av av-${band}" x="${x}" y="${y}" width="${sq}" height="${sq}" rx="1.5" fill="${shades[lvl]}"/>`
+        `<rect class="av av-${band}" x="${x}" y="${y}" width="${sqStr}" height="${sqStr}" rx="${sqRx}" fill="${col}"/>`
       );
     }
   }
