@@ -8,11 +8,12 @@
   "highlight": "16+ UK projects delivered",
   "avatar": "profile/avatar.jpg",
   "avatarMosaic": {
-    "gridSize": 52,
-    "style": "mosaic",
-    "cropX": 0.09,
-    "cropY": 0.07,
-    "cropSize": 0.80
+    "gridSize": 48,
+    "style": "cutout-red",
+    "mask": "profile/avatar-mask.png",
+    "cropX": 0.11,
+    "cropY": 0.08,
+    "cropSize": 0.78
   },
   "commits": [
     {
@@ -129,7 +130,7 @@
       "accent": "#E1141A",
       "accentSoft": "#F7C6BF",
       "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
-      "avatarShades": ["#F1E2DD", "#F6D5CE", "#F2A89F", "#E8665E", "#E1141A", "#B20E13", "#6E060A"],
+      "avatarShades": ["#F1E2DD", "#F6D6CF", "#F2A89F", "#E96E67", "#E1141A", "#B20E13", "#7F080C", "#480609"],
       "langPalette": ["#E1141A", "#8F0B10", "#F08A80", "#4A2322", "#C9524C", "#E8C1B8", "#9E7872"]
     },
     "dark": {
@@ -142,7 +143,7 @@
       "accent": "#FF5A5E",
       "accentSoft": "#5A0D12",
       "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
-      "avatarShades": ["#24100F", "#470C11", "#751219", "#A8161C", "#DC2228", "#FF5A5E", "#FFB0B2"],
+      "avatarShades": ["#1C0B0C", "#42090F", "#6B0F16", "#9E1218", "#D91C22", "#FF5258", "#FF9A9E", "#FFD4D2"],
       "langPalette": ["#FF5A5E", "#B8141A", "#FBF3EC", "#7A282C", "#F09B96", "#644446", "#3E2224"]
     }
   }

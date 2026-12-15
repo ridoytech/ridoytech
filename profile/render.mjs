@@ -376,10 +376,10 @@ function rgbToHex(r, g, b) {
 
 async function loadAvatarGrid() {
   const opts = config.avatarMosaic || {};
-  const size = opts.gridSize || 52;
+  const size = opts.gridSize || 48;
   const avatarPath = path.join(rootDir, config.avatar || "profile/avatar.jpg");
   const meta = await sharp(avatarPath).metadata();
-  const cropFrac = opts.cropSize || 0.8;
+  const cropFrac = opts.cropSize || 0.78;
   const side = Math.round(Math.min(meta.width, meta.height) * cropFrac);
   const left = Math.max(
     0,
@@ -392,34 +392,76 @@ async function loadAvatarGrid() {
 
   const { data } = await sharp(avatarPath)
     .extract({ left, top, width: side, height: side })
-    .sharpen({ sigma: 1.35, m1: 1.1, m2: 1.8 })
+    .sharpen({ sigma: 1.5, m1: 1.2, m2: 2.0 })
     .resize(size, size, { fit: "cover", kernel: "lanczos3" })
     .removeAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });
 
-  const gridLight = Array.from({ length: size }, () => Array(size).fill("#F1E2DD"));
-  const gridDark = Array.from({ length: size }, () => Array(size).fill("#24100F"));
+  const shadesLight = config.theme.light.avatarShades;
+  const shadesDark = config.theme.dark.avatarShades;
+  const gridLight = Array.from({ length: size }, () => Array(size).fill(shadesLight[0]));
+  const gridDark = Array.from({ length: size }, () => Array(size).fill(shadesDark[0]));
 
-  for (let r = 0; r < size; r++) {
-    for (let c = 0; c < size; c++) {
-      const i = (r * size + c) * 3;
-      const R = data[i];
-      const G = data[i + 1];
-      const B = data[i + 2];
-
-      if (opts.style === "monochrome") {
-        const l = (0.299 * R + 0.587 * G + 0.114 * B) / 255;
-        const lvL = Math.max(0, Math.min(6, Math.round((1 - l) * 6)));
-        const lvD = Math.max(0, Math.min(6, Math.round(l * 6)));
-        gridLight[r][c] = config.theme.light.avatarShades[lvL];
-        gridDark[r][c] = config.theme.dark.avatarShades[lvD];
-      } else {
-        // Warm crimson-graded square mosaic — preserves exact facial features, glasses & rim light
-        // while harmonizing seamlessly with the card's dark/light palette.
+  if (opts.style === "mosaic") {
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        const i = (r * size + c) * 3;
+        const R = data[i];
+        const G = data[i + 1];
+        const B = data[i + 2];
         gridDark[r][c] = rgbToHex(12 + R * 1.03, 6.6 + G * 0.82, 6 + B * 0.78);
         gridLight[r][c] = rgbToHex(4 + R * 1.03, 2.2 + G * 0.82, 2 + B * 0.78);
       }
+    }
+    return { size, gridLight, gridDark };
+  }
+
+  // Pure-red contribution-square silhouette cutout (Notion template style)
+  let maskBuf = null;
+  if (opts.mask) {
+    try {
+      const maskPath = path.join(rootDir, opts.mask);
+      maskBuf = await sharp(maskPath)
+        .extract({ left, top, width: side, height: side })
+        .resize(size, size, { fit: "cover", kernel: "lanczos3" })
+        .greyscale()
+        .raw()
+        .toBuffer();
+    } catch {
+      maskBuf = null;
+    }
+  }
+
+  const fgLums = [];
+  for (let i = 0; i < size * size; i++) {
+    if (!maskBuf || maskBuf[i] >= 128) {
+      const l = (0.299 * data[i * 3] + 0.587 * data[i * 3 + 1] + 0.114 * data[i * 3 + 2]) / 255;
+      fgLums.push(l);
+    }
+  }
+  fgLums.sort((a, b) => a - b);
+  const pLow = fgLums.length ? fgLums[Math.floor(fgLums.length * 0.04)] : 0;
+  const pHigh = fgLums.length ? fgLums[Math.floor(fgLums.length * 0.96)] : 1;
+  const span = Math.max(0.2, pHigh - pLow);
+  const maxIdxL = shadesLight.length - 1;
+  const maxIdxD = shadesDark.length - 1;
+
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      const idx = r * size + c;
+      const inFg = !maskBuf || maskBuf[idx] >= 128;
+      if (!inFg) {
+        gridLight[r][c] = shadesLight[0];
+        gridDark[r][c] = shadesDark[0];
+        continue;
+      }
+      const l = (0.299 * data[idx * 3] + 0.587 * data[idx * 3 + 1] + 0.114 * data[idx * 3 + 2]) / 255;
+      const norm = Math.pow(clampNum((l - pLow) / span), 0.72);
+      const lvL = Math.max(1, Math.min(maxIdxL, Math.round(maxIdxL - norm * (maxIdxL - 1))));
+      const lvD = Math.max(1, Math.min(maxIdxD, Math.round(1 + norm * (maxIdxD - 1))));
+      gridLight[r][c] = shadesLight[lvL];
+      gridDark[r][c] = shadesDark[lvD];
     }
   }
 
