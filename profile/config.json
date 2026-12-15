@@ -1,0 +1,149 @@
+{
+  "username": "ridoytech",
+  "headerName": "HRIDOY",
+  "fullName": "Irfan Hasan Hridoy",
+  "role": "Full-stack developer building scalable Laravel & Next.js apps",
+  "location": "Dhaka, Bangladesh",
+  "organization": "Sets Tech",
+  "highlight": "16+ UK projects delivered",
+  "avatar": "profile/avatar.jpg",
+  "avatarMosaic": {
+    "gridSize": 40,
+    "bgThreshold": 0.44,
+    "zoom": 1.0,
+    "offsetX": 0.0,
+    "offsetY": -0.02
+  },
+  "commits": [
+    {
+      "message": "building SuperMoc, an IELTS mock test platform with Next.js & NestJS",
+      "date": "today"
+    },
+    {
+      "message": "architecting myJersy monorepo with Turborepo, Prisma & PostgreSQL",
+      "date": "Oct 2026"
+    },
+    {
+      "message": "building LetSuite & sets-edu platforms with React, PHP & Laravel",
+      "date": "Aug 2026"
+    },
+    {
+      "message": "delivered 16+ UK client builds incl. Mountenna & Stonebridge Legal",
+      "date": "2024–2026"
+    },
+    {
+      "message": "shipping web applications under Sets Tech",
+      "date": "Feb 2024"
+    },
+    {
+      "message": "init: full-stack web developer, Dhaka",
+      "date": "Dec 2023"
+    }
+  ],
+  "stack": [
+    { "name": "JavaScript", "icon": "siJavascript" },
+    { "name": "TypeScript", "icon": "siTypescript" },
+    { "name": "React", "icon": "siReact" },
+    { "name": "Next.js", "icon": "siNextdotjs" },
+    { "name": "Node.js", "icon": "siNodedotjs" },
+    { "name": "NestJS", "icon": "siNestjs" },
+    { "name": "PHP", "icon": "siPhp" },
+    { "name": "Laravel", "icon": "siLaravel" },
+    { "name": "MySQL", "icon": "siMysql" },
+    { "name": "MongoDB", "icon": "siMongodb" },
+    { "name": "PostgreSQL", "icon": "siPostgresql" },
+    { "name": "Prisma", "icon": "siPrisma" },
+    { "name": "Tailwind CSS", "icon": "siTailwindcss" },
+    { "name": "Docker", "icon": "siDocker" },
+    { "name": "Git", "icon": "siGit" },
+    { "name": "Turborepo", "icon": "siTurborepo" }
+  ],
+  "projects": [
+    {
+      "name": "SuperMoc",
+      "url": "https://github.com/ridoytech/SuperMoc",
+      "description": "Full-stack IELTS mock test platform for Listening, Reading & Writing with ready library and custom studio.",
+      "language": "TypeScript",
+      "languageColor": "#E1141A",
+      "tags": ["Next.js", "NestJS", "Prisma"]
+    },
+    {
+      "name": "Mountenna Education",
+      "url": "https://www.mountennaedu.co.uk/",
+      "description": "PHP student consultancy portal for UK university admissions with multi-step forms, auto-ZIP uploads & CMS.",
+      "language": "PHP",
+      "languageColor": "#C0504D",
+      "tags": ["UK Client", "Portal", "SEO"]
+    },
+    {
+      "name": "Mountenna Group",
+      "url": "https://mountennagroup.co.uk/",
+      "description": "Business agency website for education, tech consulting & staffing with team showcase and blog CMS.",
+      "language": "JavaScript",
+      "languageColor": "#E08078",
+      "tags": ["UK Client", "Agency", "CMS"]
+    },
+    {
+      "name": "Stonebridge Legal",
+      "url": "https://stonebridgelegal.co.uk/",
+      "description": "Responsive SEO-optimized immigration law firm website in Stratford, London built under Sets Tech.",
+      "language": "PHP",
+      "languageColor": "#C0504D",
+      "tags": ["UK Client", "Law Firm", "London"]
+    }
+  ],
+  "links": [
+    {
+      "label": "Instagram",
+      "handle": "@irfan_hasan_hridoy",
+      "url": "https://www.instagram.com/irfan_hasan_hridoy/",
+      "icon": "siInstagram"
+    },
+    {
+      "label": "GitHub",
+      "handle": "@ridoytech",
+      "url": "https://github.com/ridoytech",
+      "icon": "siGithub"
+    },
+    {
+      "label": "LinkedIn",
+      "handle": "irfan-hasan-hridoy",
+      "url": "https://www.linkedin.com/in/irfan-hasan-hridoy-b01a3a2b5/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Website",
+      "handle": "irfanhasan.xyz",
+      "url": "https://irfanhasan.xyz/",
+      "icon": "globe"
+    }
+  ],
+  "theme": {
+    "light": {
+      "card": "#FBF3EC",
+      "cardAlt": "#F6EAE1",
+      "border": "#EAD3CC",
+      "borderStrong": "#DEC0B6",
+      "text": "#1E0B0C",
+      "muted": "#7A5E5A",
+      "accent": "#E1141A",
+      "accentSoft": "#F7C6BF",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
+      "avatarShades": ["#F1E2DD", "#F6D5CE", "#F2A89F", "#E8665E", "#E1141A", "#B20E13", "#6E060A"],
+      "langPalette": ["#E1141A", "#8F0B10", "#F08A80", "#4A2322", "#C9524C", "#E8C1B8", "#9E7872"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "cardAlt": "#1A0D0F",
+      "border": "#2E1A1C",
+      "borderStrong": "#422427",
+      "text": "#FBF3EC",
+      "muted": "#A98F8B",
+      "accent": "#FF5A5E",
+      "accentSoft": "#5A0D12",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
+      "avatarShades": ["#24100F", "#470C11", "#751219", "#A8161C", "#DC2228", "#FF5A5E", "#FFB0B2"],
+      "langPalette": ["#FF5A5E", "#B8141A", "#FBF3EC", "#7A282C", "#F09B96", "#644446", "#3E2224"]
+    }
+  }
+}

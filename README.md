@@ -1,84 +1,45 @@
-<!-- ===================== BANNER ===================== -->
-
 <p align="center">
-  <img src="https://media.licdn.com/dms/image/v2/D4E16AQFb4Z2tcim0aw/profile-displaybackgroundimage-shrink_350_1400/profile-displaybackgroundimage-shrink_350_1400/0/1738876740689?e=1787788800&v=beta&t=HPoKkTGsZzEvr-URHqc2AbDm-Xssb5G39YuUYZYpd74" alt="Ridoy Tech Banner" width="100%" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/header-light.svg"><img alt="Irfan Hasan Hridoy — Full-stack developer building scalable Laravel &amp; Next.js apps" src="./profile/cards/header-dark.svg" width="100%"></picture>
 </p>
 
-<!-- ===================== TITLE ===================== -->
-
 <p align="center">
-  <strong>
-    Irfan Hasan Hridoy | Full Stack Web Developer (Laravel & Next.js) |  16+ UK Projects Delivered |  TypeScript, Laravel & NextJS Expert
-  </strong>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/about-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/about-light.svg"><img alt="About Irfan Hasan Hridoy as a git log" src="./profile/cards/about-dark.svg" width="100%"></picture>
 </p>
 
-<!-- ===================== TECH STACK ===================== -->
-
 <p align="center">
-  <img src="https://img.shields.io/badge/REACT-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
-  <img src="https://img.shields.io/badge/NEXT.JS-000000?style=for-the-badge&logo=next.js&logoColor=white" />
-  <img src="https://img.shields.io/badge/NODE.JS-339933?style=for-the-badge&logo=node.js&logoColor=white" />
-  <img src="https://img.shields.io/badge/NESTJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white" />
-  <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" />
-  <img src="https://img.shields.io/badge/LARAVEL-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" />
-  <img src="https://img.shields.io/badge/MYSQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
-  <img src="https://img.shields.io/badge/MONGODB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" />
-  <img src="https://img.shields.io/badge/TAILWIND_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stack-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stack-light.svg"><img alt="Tech stack: JavaScript, TypeScript, React, Next.js, Node.js, NestJS, PHP, Laravel, MySQL, MongoDB, PostgreSQL, Prisma, Tailwind CSS, Docker, Git, Turborepo" src="./profile/cards/stack-dark.svg" width="100%"></picture>
 </p>
 
- <!-- ===================== PROFILE VIEWS ===================== -->
-
-
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=ridoytech&label=PROFILE%20VIEWS&color=0e75b6&style=flat-square" alt="Profile Views" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/stats-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/stats-light.svg"><img alt="Irfan Hasan Hridoy GitHub stats" src="./profile/cards/stats-dark.svg" width="49%"></picture>&nbsp;
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/languages-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/languages-light.svg"><img alt="Irfan Hasan Hridoy top languages" src="./profile/cards/languages-dark.svg" width="49%"></picture>
 </p>
- 
----
-
-## 💻 Featured Projects
-
-### 🎓 [Mountenna Education](https://www.mountennaedu.co.uk/)
-
-> **PHP-based Student Consultancy Portal**
-
-Developed a PHP-based student consultancy portal for Mountenna Education to streamline the UK university admission process. The system included multi-step application forms, document upload with auto-ZIP generation, email notifications, dynamic university listings, and testimonial/blog management via an admin panel. Improved admin workflow, reduced onboarding time, and enhanced lead collection via integrated SEO strategies.
-
----
-
-### 🏢 [Mountenna Group](https://mountennagroup.co.uk/)
-
-> **Business Agency Website**
-
-Built a business agency website for Mountenna Group — an organization offering services in education, tech consulting, and staffing. The site was designed for credibility and clarity, with a modern layout, team showcase, service breakdown, blog CMS, and contact integrations. This project marked the beginning of my agency portfolio under Team Cipher.
-
----
-
-### ⚖️ [Stonebridge Legal](https://stonebridgelegal.co.uk/)
-
-> **Immigration Law Firm Website**
-
-Developed a responsive, SEO-optimized website for Stonebridge Legal Solution, a UK-based immigration law firm located in Stratford, London. This project was delivered in February 2024 under Setstech, an IT company focused on Laravel, PHP, and AI-powered solutions. Built entirely in PHP, the site includes service-specific landing pages, a legal blog section, and dynamic content blocks. Designed to reflect the firm’s professionalism and fixed-fee legal service model, the platform aims to increase online credibility and client trust.
-
----
-
-## 👨‍💻 About Me
-
-I'm a passionate **Full-Stack Web Developer** focused on building modern, responsive, scalable, and user-friendly web applications.
-
-- 💻 Full-Stack Web Development
-- ⚛️ React.js & Next.js
-- 🟢 Node.js & NestJS
-- 🐘 PHP & Laravel
-- 🗄️ MySQL & MongoDB
-- 🎨 Modern UI/UX Development
-- 🚀 Scalable Web Applications
-- 📚 Always learning and improving
-
----
-
-## 📊 GitHub Stats
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=ridoytech&show_icons=true&theme=tokyonight&hide_border=true" height="170" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=ridoytech&layout=compact&theme=tokyonight&hide_border=true" height="170" />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/streak-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/streak-light.svg"><img alt="Irfan Hasan Hridoy contribution calendar and streak" src="./profile/cards/streak-dark.svg" width="100%"></picture>
+</p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/projects-header-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/projects-header-light.svg"><img alt="Featured projects" src="./profile/cards/projects-header-dark.svg" width="100%"></picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/ridoytech/SuperMoc"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-1-light.svg"><img alt="SuperMoc — Full-stack IELTS mock test platform for Listening, Reading &amp; Writing with ready library and custom studio." src="./profile/cards/project-1-dark.svg" width="49%"></picture></a>&nbsp;
+  <a href="https://www.mountennaedu.co.uk/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-2-light.svg"><img alt="Mountenna Education — PHP student consultancy portal for UK university admissions with multi-step forms, auto-ZIP uploads &amp; CMS." src="./profile/cards/project-2-dark.svg" width="49%"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://mountennagroup.co.uk/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-3-light.svg"><img alt="Mountenna Group — Business agency website for education, tech consulting &amp; staffing with team showcase and blog CMS." src="./profile/cards/project-3-dark.svg" width="49%"></picture></a>&nbsp;
+  <a href="https://stonebridgelegal.co.uk/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/project-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/project-4-light.svg"><img alt="Stonebridge Legal — Responsive SEO-optimized immigration law firm website in Stratford, London built under Sets Tech." src="./profile/cards/project-4-dark.svg" width="49%"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://www.instagram.com/irfan_hasan_hridoy/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-1-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-1-light.svg"><img alt="Instagram (@irfan_hasan_hridoy)" src="./profile/cards/link-1-dark.svg" width="23%"></picture></a>&nbsp;
+  <a href="https://github.com/ridoytech"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-2-light.svg"><img alt="GitHub (@ridoytech)" src="./profile/cards/link-2-dark.svg" width="23%"></picture></a>&nbsp;
+  <a href="https://www.linkedin.com/in/irfan-hasan-hridoy-b01a3a2b5/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-3-light.svg"><img alt="LinkedIn (irfan-hasan-hridoy)" src="./profile/cards/link-3-dark.svg" width="23%"></picture></a>&nbsp;
+  <a href="https://irfanhasan.xyz/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/link-4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/link-4-light.svg"><img alt="Website (irfanhasan.xyz)" src="./profile/cards/link-4-dark.svg" width="23%"></picture></a>
+</p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cards/footer-dark.svg"><source media="(prefers-color-scheme: light)" srcset="./profile/cards/footer-light.svg"><img alt="git push origin main — Everything up-to-date" src="./profile/cards/footer-dark.svg" width="100%"></picture>
 </p>
