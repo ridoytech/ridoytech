@@ -8,12 +8,12 @@
   "highlight": "16+ UK projects delivered",
   "avatar": "profile/avatar.jpg",
   "avatarMosaic": {
-    "gridSize": 48,
-    "style": "cutout-red",
-    "mask": "profile/avatar-mask.png",
-    "cropX": 0.11,
-    "cropY": 0.08,
-    "cropSize": 0.78
+    "gridSize": 52,
+    "style": "auto-red",
+    "syncFromGitHub": true,
+    "cropX": 0.0,
+    "cropY": 0.0,
+    "cropSize": 1.0
   },
   "commits": [
     {

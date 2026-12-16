@@ -374,12 +374,45 @@ function rgbToHex(r, g, b) {
     .join("")}`;
 }
 
+function hexToRgb(hex) {
+  const clean = hex.replace("#", "");
+  return [
+    parseInt(clean.slice(0, 2), 16),
+    parseInt(clean.slice(2, 4), 16),
+    parseInt(clean.slice(4, 6), 16),
+  ];
+}
+
+function sampleRamp(stops, t) {
+  const ct = clampNum(t);
+  const pos = ct * (stops.length - 1);
+  const i = Math.floor(pos);
+  const j = Math.min(stops.length - 1, i + 1);
+  const f = pos - i;
+  const [r1, g1, b1] = hexToRgb(stops[i]);
+  const [r2, g2, b2] = hexToRgb(stops[j]);
+  return rgbToHex(r1 + (r2 - r1) * f, g1 + (g2 - g1) * f, b1 + (b2 - b1) * f);
+}
+
+async function resolveAvatarPath() {
+  const livePath = path.join(rootDir, "profile", "data", "avatar.img");
+  if (config.avatarMosaic?.syncFromGitHub !== false) {
+    try {
+      const st = await fs.stat(livePath);
+      if (st.size > 500) return livePath;
+    } catch {
+      // fall through to committed avatar
+    }
+  }
+  return path.join(rootDir, config.avatar || "profile/avatar.jpg");
+}
+
 async function loadAvatarGrid() {
   const opts = config.avatarMosaic || {};
-  const size = opts.gridSize || 48;
-  const avatarPath = path.join(rootDir, config.avatar || "profile/avatar.jpg");
+  const size = opts.gridSize || 52;
+  const avatarPath = await resolveAvatarPath();
   const meta = await sharp(avatarPath).metadata();
-  const cropFrac = opts.cropSize || 0.78;
+  const cropFrac = opts.cropSize || 1.0;
   const side = Math.round(Math.min(meta.width, meta.height) * cropFrac);
   const left = Math.max(
     0,
@@ -392,7 +425,7 @@ async function loadAvatarGrid() {
 
   const { data } = await sharp(avatarPath)
     .extract({ left, top, width: side, height: side })
-    .sharpen({ sigma: 1.5, m1: 1.2, m2: 2.0 })
+    .sharpen({ sigma: 1.35, m1: 1.15, m2: 1.8 })
     .resize(size, size, { fit: "cover", kernel: "lanczos3" })
     .removeAlpha()
     .raw()
@@ -417,51 +450,60 @@ async function loadAvatarGrid() {
     return { size, gridLight, gridDark };
   }
 
-  // Pure-red contribution-square silhouette cutout (Notion template style)
-  let maskBuf = null;
-  if (opts.mask) {
-    try {
-      const maskPath = path.join(rootDir, opts.mask);
-      maskBuf = await sharp(maskPath)
-        .extract({ left, top, width: side, height: side })
-        .resize(size, size, { fit: "cover", kernel: "lanczos3" })
-        .greyscale()
-        .raw()
-        .toBuffer();
-    } catch {
-      maskBuf = null;
-    }
-  }
+  // Automatic pure-red contribution-square portrait (no manual mask needed — works on any GitHub avatar!).
+  const lumGrid = Array.from({ length: size }, (_, r) =>
+    Array.from({ length: size }, (_, c) => {
+      const k = (r * size + c) * 3;
+      return (0.299 * data[k] + 0.587 * data[k + 1] + 0.114 * data[k + 2]) / 255;
+    })
+  );
 
-  const fgLums = [];
-  for (let i = 0; i < size * size; i++) {
-    if (!maskBuf || maskBuf[i] >= 128) {
-      const l = (0.299 * data[i * 3] + 0.587 * data[i * 3 + 1] + 0.114 * data[i * 3 + 2]) / 255;
-      fgLums.push(l);
-    }
+  // Measure average border luminance to distinguish dark-studio vs bright-studio photos automatically.
+  let bSum = 0;
+  let bCnt = 0;
+  for (let i = 0; i < size; i++) {
+    bSum += lumGrid[0][i] + lumGrid[i][0] + lumGrid[i][size - 1];
+    bCnt += 3;
   }
-  fgLums.sort((a, b) => a - b);
-  const pLow = fgLums.length ? fgLums[Math.floor(fgLums.length * 0.04)] : 0;
-  const pHigh = fgLums.length ? fgLums[Math.floor(fgLums.length * 0.96)] : 1;
-  const span = Math.max(0.2, pHigh - pLow);
-  const maxIdxL = shadesLight.length - 1;
-  const maxIdxD = shadesDark.length - 1;
+  const avgBorderLum = bSum / bCnt;
+  const isDarkBg = avgBorderLum < 0.45;
+
+  // Percentile stretch keeps any photo crisp and full-contrast in pure red shades.
+  const allLums = lumGrid.flat().sort((a, b) => a - b);
+  const pLow = allLums[Math.floor(allLums.length * 0.03)] ?? 0;
+  const pHigh = allLums[Math.floor(allLums.length * 0.98)] ?? 1;
+  const span = Math.max(0.25, pHigh - pLow);
+
+  // Quantize to 12 smooth steps along the theme's exact crimson-coral-cream stops (eliminates halo banding).
+  const quantize = (t, stops) => {
+    const q = Math.round(clampNum(t) * 11) / 11;
+    return sampleRamp(stops, q);
+  };
 
   for (let r = 0; r < size; r++) {
     for (let c = 0; c < size; c++) {
-      const idx = r * size + c;
-      const inFg = !maskBuf || maskBuf[idx] >= 128;
-      if (!inFg) {
-        gridLight[r][c] = shadesLight[0];
-        gridDark[r][c] = shadesDark[0];
-        continue;
+      const raw = clampNum((lumGrid[r][c] - pLow) / span);
+      const l = Math.pow(raw, 0.82); // lift facial midtones (glasses/eyes/skin) gently
+
+      const nx = (c / (size - 1) - 0.5) * 2;
+      const ny = (r / (size - 1) - 0.48) * 2;
+      const dist = Math.sqrt(nx * nx * 0.9 + ny * ny * 0.82);
+
+      if (isDarkBg) {
+        // Dark-bg portrait: dark corners fade seamlessly into empty #1C0B0C on dark mode,
+        // and soft radial fade keeps light-mode card borders warm cream #F1E2DD.
+        const darkFade = dist > 0.95 ? clampNum(1 - (dist - 0.95) * 1.4) : 1;
+        gridDark[r][c] = quantize(l * darkFade, shadesDark);
+
+        const lightKeep = dist < 0.84 ? 1 : clampNum(1 - (dist - 0.84) / 0.42);
+        const inkStrength = (1 - Math.pow(raw, 0.88)) * lightKeep;
+        gridLight[r][c] = quantize(inkStrength, shadesLight);
+      } else {
+        // Light-bg portrait: bright background maps directly to empty #F1E2DD on light mode
+        // and deep empty #1C0B0C on dark mode so the silhouette pops clearly in both modes.
+        gridLight[r][c] = quantize(1 - l, shadesLight);
+        gridDark[r][c] = quantize(1 - l, shadesDark);
       }
-      const l = (0.299 * data[idx * 3] + 0.587 * data[idx * 3 + 1] + 0.114 * data[idx * 3 + 2]) / 255;
-      const norm = Math.pow(clampNum((l - pLow) / span), 0.72);
-      const lvL = Math.max(1, Math.min(maxIdxL, Math.round(maxIdxL - norm * (maxIdxL - 1))));
-      const lvD = Math.max(1, Math.min(maxIdxD, Math.round(1 + norm * (maxIdxD - 1))));
-      gridLight[r][c] = shadesLight[lvL];
-      gridDark[r][c] = shadesDark[lvD];
     }
   }
 

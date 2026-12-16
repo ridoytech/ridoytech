@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -7,6 +8,7 @@ const rootDir = path.resolve(__dirname, "..");
 const configPath = path.join(rootDir, "profile", "config.json");
 const outDir = path.join(rootDir, "profile", "data");
 const outPath = path.join(outDir, "github.json");
+const avatarOutPath = path.join(outDir, "avatar.img");
 
 const config = JSON.parse(await fs.readFile(configPath, "utf8"));
 const username = config.username;
@@ -22,6 +24,7 @@ query($login: String!, $after: String) {
   user(login: $login) {
     login
     name
+    avatarUrl(size: 512)
     followers {
       totalCount
     }
@@ -111,6 +114,31 @@ while (true) {
   after = data.user.repositories.pageInfo.endCursor;
 }
 
+await fs.mkdir(outDir, { recursive: true });
+
+// Download latest live GitHub profile picture so header card auto-updates whenever user changes it
+let avatarHash = null;
+const avatarUrl = firstData.avatarUrl;
+if (config.avatarMosaic?.syncFromGitHub !== false && avatarUrl) {
+  try {
+    const avRes = await fetch(avatarUrl, {
+      headers: { "User-Agent": `${username}-profile-cards` },
+    });
+    if (avRes.ok) {
+      const avBuf = Buffer.from(await avRes.arrayBuffer());
+      if (avBuf.length > 500) {
+        await fs.writeFile(avatarOutPath, avBuf);
+        avatarHash = crypto.createHash("sha256").update(avBuf).digest("hex").slice(0, 12);
+        console.log(`Synced live GitHub avatar (${avBuf.length} bytes, hash=${avatarHash}).`);
+      }
+    } else {
+      console.warn(`Avatar download HTTP ${avRes.status} — falling back to committed avatar.`);
+    }
+  } catch (err) {
+    console.warn(`Avatar sync warning: ${err.message} — falling back to committed avatar.`);
+  }
+}
+
 const langTotals = new Map();
 let totalStars = 0;
 
@@ -170,6 +198,9 @@ const output = {
   generatedAt: new Date().toISOString(),
   isSample: false,
   username: firstData.login,
+  avatarUrl: avatarUrl || null,
+  avatarHash,
+  includesPrivate: (cc.restrictedContributionsCount || 0) > 0,
   followers: firstData.followers?.totalCount || 0,
   stats: {
     commits,
@@ -185,8 +216,7 @@ const output = {
   },
 };
 
-await fs.mkdir(outDir, { recursive: true });
 await fs.writeFile(outPath, JSON.stringify(output, null, 2) + "\n", "utf8");
 console.log(
-  `Saved GitHub data for ${username}: ${output.stats.commits} commits, ${output.stats.prs} PRs, ${output.stats.issues} issues, ${output.stats.stars} stars, ${output.stats.repos} repos, ${output.calendar.totalContributions} contributions.`
+  `Saved GitHub data for ${username}: ${output.stats.commits} commits (${output.includesPrivate ? "public+private" : "public only"}), ${output.stats.prs} PRs, ${output.stats.issues} issues, ${output.stats.stars} stars, ${output.stats.repos} repos, ${output.calendar.totalContributions} contributions.`
 );

@@ -2,7 +2,8 @@ name: Profile cards
 
 on:
   schedule:
-    - cron: "17 0 * * *"
+    # Auto-sync every 3 hours (picks up daily pushes and GitHub profile avatar changes)
+    - cron: "7 */3 * * *"
   workflow_dispatch:
   push:
     branches:
@@ -37,9 +38,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Fetch GitHub data
+      - name: Fetch GitHub data and live avatar
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Uses optional PROFILE_TOKEN secret (PAT with read:user) to include private contributions if configured,
+          # otherwise falls back seamlessly to the built-in GITHUB_TOKEN (public data + live avatar).
+          GITHUB_TOKEN: ${{ secrets.PROFILE_TOKEN || secrets.GITHUB_TOKEN }}
         run: node profile/fetch.mjs
 
       - name: Render SVG cards and README
