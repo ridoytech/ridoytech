@@ -531,6 +531,7 @@
     <rect class="cal cal-17" x="856.4" y="129.2" width="12.2" height="12.2" rx="2.6" fill="#E1141A"/>
     <rect class="cal cal-17" x="856.4" y="144.4" width="12.2" height="12.2" rx="2.6" fill="#5A0D12"/>
     <rect class="cal cal-17" x="856.4" y="159.6" width="12.2" height="12.2" rx="2.6" fill="#FF5A5E"/>
+    <rect class="cal cal-17" x="856.4" y="174.8" width="12.2" height="12.2" rx="2.6" fill="#24100F"/>
     <rect class="st-ov std-0" x="293.4" y="189.4" width="13.4" height="13.4" rx="3" fill="#FF5A5E" stroke="#FBF3EC" stroke-width="1.2"/>
     <rect class="st-ov std-1" x="293.4" y="204.6" width="13.4" height="13.4" rx="3" fill="#FF5A5E" stroke="#FBF3EC" stroke-width="1.2"/>
     <rect class="st-ov std-2" x="308.6" y="113.4" width="13.4" height="13.4" rx="3" fill="#FF5A5E" stroke="#FBF3EC" stroke-width="1.2"/>
