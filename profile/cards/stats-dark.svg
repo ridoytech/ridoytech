@@ -160,15 +160,9 @@
         95%, 100% { opacity: 0; transform: translateY(0); }
       }
       .blk-4-6 { animation: k4_6 11.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-      @keyframes k4_7 {
-        0%, 19.10% { opacity: 0; transform: translateY(-22px); }
-        23.60%, 88% { opacity: 1; transform: translateY(0); }
-        95%, 100% { opacity: 0; transform: translateY(0); }
-      }
-      .blk-4-7 { animation: k4_7 11.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
     @keyframes kn4 {
-      0%, 23.00% { opacity: 0; transform: translateY(6px); }
-      27.00%, 88% { opacity: 1; transform: translateY(0); }
+      0%, 22.10% { opacity: 0; transform: translateY(6px); }
+      26.10%, 88% { opacity: 1; transform: translateY(0); }
       95%, 100% { opacity: 0; transform: translateY(0); }
     }
     .num-4 { animation: kn4 11.4s ease-out infinite; }
@@ -207,7 +201,7 @@
       <rect class="blk blk-0-7" x="53.6" y="138" width="70" height="14" rx="3" fill="#FF5A5E"/>
       <rect class="blk blk-0-8" x="53.6" y="120" width="70" height="14" rx="3" fill="#FF5A5E"/>
       <rect class="blk blk-0-9" x="53.6" y="102" width="70" height="14" rx="3" fill="#FF5A5E"/>
-      <text class="blk num-0" x="88.6" y="88" text-anchor="middle" font-size="18" font-weight="700" fill="#FBF3EC">112</text>
+      <text class="blk num-0" x="88.6" y="88" text-anchor="middle" font-size="18" font-weight="700" fill="#FBF3EC">121</text>
       <text x="88.6" y="302" text-anchor="middle" font-size="12.5" font-weight="700" fill="#A98F8B">Commits</text>
     </g>
 
@@ -238,8 +232,7 @@
       <rect class="blk blk-4-4" x="506.4" y="192" width="70" height="14" rx="3" fill="#9A1218"/>
       <rect class="blk blk-4-5" x="506.4" y="174" width="70" height="14" rx="3" fill="#E1141A"/>
       <rect class="blk blk-4-6" x="506.4" y="156" width="70" height="14" rx="3" fill="#E1141A"/>
-      <rect class="blk blk-4-7" x="506.4" y="138" width="70" height="14" rx="3" fill="#FF5A5E"/>
-      <text class="blk num-4" x="541.4" y="124" text-anchor="middle" font-size="18" font-weight="700" fill="#FBF3EC">34</text>
+      <text class="blk num-4" x="541.4" y="142" text-anchor="middle" font-size="18" font-weight="700" fill="#FBF3EC">34</text>
       <text x="541.4" y="302" text-anchor="middle" font-size="12.5" font-weight="700" fill="#A98F8B">Repos</text>
     </g>
   <line x1="32" y1="316" x2="598" y2="316" stroke="#2E1A1C" stroke-width="1"/>

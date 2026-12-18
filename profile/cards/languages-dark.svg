@@ -267,7 +267,7 @@
   <rect class="lg lg-11" x="167.6" y="166.4" width="19" height="19" rx="3.5" fill="#B8141A"/>
   <rect class="lg lg-11" x="190.2" y="166.4" width="19" height="19" rx="3.5" fill="#B8141A"/>
   <rect class="lg lg-12" x="212.8" y="166.4" width="19" height="19" rx="3.5" fill="#B8141A"/>
-  <rect class="lg lg-12" x="235.4" y="166.4" width="19" height="19" rx="3.5" fill="#FBF3EC"/>
+  <rect class="lg lg-12" x="235.4" y="166.4" width="19" height="19" rx="3.5" fill="#B8141A"/>
   <rect class="lg lg-12" x="32.0" y="189.0" width="19" height="19" rx="3.5" fill="#FBF3EC"/>
   <rect class="lg lg-12" x="54.6" y="189.0" width="19" height="19" rx="3.5" fill="#FBF3EC"/>
   <rect class="lg lg-13" x="77.2" y="189.0" width="19" height="19" rx="3.5" fill="#FBF3EC"/>
@@ -284,7 +284,7 @@
   <rect class="lg lg-15" x="99.8" y="211.6" width="19" height="19" rx="3.5" fill="#FBF3EC"/>
   <rect class="lg lg-16" x="122.4" y="211.6" width="19" height="19" rx="3.5" fill="#FBF3EC"/>
   <rect class="lg lg-16" x="145.0" y="211.6" width="19" height="19" rx="3.5" fill="#FBF3EC"/>
-  <rect class="lg lg-16" x="167.6" y="211.6" width="19" height="19" rx="3.5" fill="#7A282C"/>
+  <rect class="lg lg-16" x="167.6" y="211.6" width="19" height="19" rx="3.5" fill="#FBF3EC"/>
   <rect class="lg lg-16" x="190.2" y="211.6" width="19" height="19" rx="3.5" fill="#7A282C"/>
   <rect class="lg lg-17" x="212.8" y="211.6" width="19" height="19" rx="3.5" fill="#7A282C"/>
   <rect class="lg lg-17" x="235.4" y="211.6" width="19" height="19" rx="3.5" fill="#7A282C"/>
@@ -297,7 +297,7 @@
   <rect class="lg lg-19" x="167.6" y="234.2" width="19" height="19" rx="3.5" fill="#7A282C"/>
   <rect class="lg lg-19" x="190.2" y="234.2" width="19" height="19" rx="3.5" fill="#7A282C"/>
   <rect class="lg lg-19" x="212.8" y="234.2" width="19" height="19" rx="3.5" fill="#7A282C"/>
-  <rect class="lg lg-19" x="235.4" y="234.2" width="19" height="19" rx="3.5" fill="#F09B96"/>
+  <rect class="lg lg-19" x="235.4" y="234.2" width="19" height="19" rx="3.5" fill="#7A282C"/>
   <rect class="lg lg-20" x="32.0" y="256.8" width="19" height="19" rx="3.5" fill="#F09B96"/>
   <rect class="lg lg-20" x="54.6" y="256.8" width="19" height="19" rx="3.5" fill="#F09B96"/>
   <rect class="lg lg-20" x="77.2" y="256.8" width="19" height="19" rx="3.5" fill="#F09B96"/>
@@ -329,7 +329,7 @@
     <g class="lg leg-1">
       <rect x="290" y="115" width="13" height="13" rx="3" fill="#B8141A"/>
       <text x="314" y="126" font-size="14" font-weight="700" fill="#FBF3EC">TypeScript</text>
-      <text x="598.0" y="126" text-anchor="end" font-size="14" font-weight="700" fill="#A98F8B">22%</text>
+      <text x="598.0" y="126" text-anchor="end" font-size="14" font-weight="700" fill="#A98F8B">23%</text>
       <line x1="290" y1="137" x2="598.0" y2="137" stroke="#2E1A1C" stroke-width="1"/>
     </g>
   
@@ -350,7 +350,7 @@
     <g class="lg leg-4">
       <rect x="290" y="217" width="13" height="13" rx="3" fill="#F09B96"/>
       <text x="314" y="228" font-size="14" font-weight="700" fill="#FBF3EC">PHP</text>
-      <text x="598.0" y="228" text-anchor="end" font-size="14" font-weight="700" fill="#A98F8B">13%</text>
+      <text x="598.0" y="228" text-anchor="end" font-size="14" font-weight="700" fill="#A98F8B">12%</text>
       <line x1="290" y1="239" x2="598.0" y2="239" stroke="#2E1A1C" stroke-width="1"/>
     </g>
   
