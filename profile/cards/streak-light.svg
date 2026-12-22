@@ -433,7 +433,7 @@
     <rect class="cal cal-11" x="567.6" y="114.0" width="12.2" height="12.2" rx="2.6" fill="#F1E2DD"/>
     <rect class="cal cal-11" x="567.6" y="129.2" width="12.2" height="12.2" rx="2.6" fill="#F1E2DD"/>
     <rect class="cal cal-11" x="567.6" y="144.4" width="12.2" height="12.2" rx="2.6" fill="#F7C6BF"/>
-    <rect class="cal cal-11" x="567.6" y="159.6" width="12.2" height="12.2" rx="2.6" fill="#F08A80"/>
+    <rect class="cal cal-11" x="567.6" y="159.6" width="12.2" height="12.2" rx="2.6" fill="#F7C6BF"/>
     <rect class="cal cal-11" x="567.6" y="174.8" width="12.2" height="12.2" rx="2.6" fill="#F1E2DD"/>
     <rect class="cal cal-11" x="567.6" y="190.0" width="12.2" height="12.2" rx="2.6" fill="#F1E2DD"/>
     <rect class="cal cal-11" x="567.6" y="205.2" width="12.2" height="12.2" rx="2.6" fill="#F1E2DD"/>
@@ -559,11 +559,11 @@
     <rect class="cal cal-17" x="841.2" y="114.0" width="12.2" height="12.2" rx="2.6" fill="#F1E2DD"/>
     <rect class="cal cal-17" x="841.2" y="129.2" width="12.2" height="12.2" rx="2.6" fill="#F7C6BF"/>
     <rect class="cal cal-17" x="841.2" y="144.4" width="12.2" height="12.2" rx="2.6" fill="#F7C6BF"/>
-    <rect class="cal cal-17" x="841.2" y="159.6" width="12.2" height="12.2" rx="2.6" fill="#F08A80"/>
-    <rect class="cal cal-17" x="841.2" y="174.8" width="12.2" height="12.2" rx="2.6" fill="#F08A80"/>
+    <rect class="cal cal-17" x="841.2" y="159.6" width="12.2" height="12.2" rx="2.6" fill="#F7C6BF"/>
+    <rect class="cal cal-17" x="841.2" y="174.8" width="12.2" height="12.2" rx="2.6" fill="#F7C6BF"/>
     <rect class="cal cal-17" x="841.2" y="190.0" width="12.2" height="12.2" rx="2.6" fill="#F08A80"/>
     <rect class="cal cal-17" x="841.2" y="205.2" width="12.2" height="12.2" rx="2.6" fill="#F7C6BF"/>
-    <rect class="cal cal-17" x="856.4" y="114.0" width="12.2" height="12.2" rx="2.6" fill="#E1141A"/>
+    <rect class="cal cal-17" x="856.4" y="114.0" width="12.2" height="12.2" rx="2.6" fill="#F08A80"/>
     <rect class="cal cal-17" x="856.4" y="129.2" width="12.2" height="12.2" rx="2.6" fill="#F7C6BF"/>
     <rect class="cal cal-17" x="856.4" y="144.4" width="12.2" height="12.2" rx="2.6" fill="#9A0B10"/>
     <rect class="st-ov std-0" x="840.6" y="128.6" width="13.4" height="13.4" rx="3" fill="#E1141A" stroke="#1E0B0C" stroke-width="1.2"/>
@@ -590,7 +590,7 @@
 
   <g transform="translate(917.6, 102)">
     <text x="0" y="0" font-size="11.5" font-weight="700" fill="#7A5E5A">Total contributions</text>
-    <text x="0" y="29" font-size="25" font-weight="700" fill="#1E0B0C">200</text>
+    <text x="0" y="29" font-size="25" font-weight="700" fill="#1E0B0C">205</text>
     <text x="0" y="48" font-size="11" font-weight="400" fill="#7A5E5A">Dec 2025 – Dec 2026</text>
   </g>
 
